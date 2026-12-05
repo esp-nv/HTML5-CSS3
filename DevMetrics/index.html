@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DevMetrics – Модерно SaaS и инженерно табло за мониторинг, изградено с HTML5 и CSS3.">
+    <title>DevMetrics – Engineering Dashboard UI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Към основното съдържание</a>
+
+    <div class="app-layout">
+        <!-- Странична навигация -->
+        <aside class="sidebar" aria-label="Главна навигация">
+            <div class="brand">
+                <span class="brand-icon" aria-hidden="true">⚡</span>
+                <span class="brand-name">DevMetrics</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#overview" class="nav-link active" aria-current="page">📊 Общ преглед</a></li>
+                    <li><a href="#services" class="nav-link">🚀 Микросървиси</a></li>
+                    <li><a href="#deployments" class="nav-link">📦 Деплоймънти</a></li>
+                    <li><a href="#alerts" class="nav-link">🔔 Известия <span class="badge">3</span></a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="dot online" aria-hidden="true"></span>
+                    <span>Всички системи активни</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Основна зона -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div>
+                    <h1>Системен мониторинг</h1>
+                    <p class="subtitle">Производителност и статус на продукционната среда в реално време</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <form class="search-form" role="search">
+                        <label for="service-search" class="sr-only">Търсене на услуга</label>
+                        <input id="service-search" type="search" placeholder="Търси услуга или API...">
+                    </form>
+                    <a href="#new-incident" class="btn-primary">+ Нов репорт</a>
+                </div>
+            </header>
+
+            <main id="main-content" class="content">
+                <!-- KPI карти -->
+                <section id="overview" aria-labelledby="kpi-heading">
+                    <h2 id="kpi-heading" class="sr-only">Ключови показатели</h2>
+                    <div class="kpi-grid">
+                        <article class="kpi-card">
+                            <span class="kpi-label">Време за отговор (p95)</span>
+                            <strong class="kpi-value">42 ms</strong>
+                            <span class="kpi-trend positive">↓ 12% спрямо миналата седмица</span>
+                        </article>
+
+                        <article class="kpi-card">
+                            <span class="kpi-label">Заявки в секунда (RPS)</span>
+                            <strong class="kpi-value">14,820</strong>
+                            <span class="kpi-trend positive">↑ 8.4% трафик</span>
+                        </article>
+
+                        <article class="kpi-card">
+                            <span class="kpi-label">Наличност (Uptime)</span>
+                            <strong class="kpi-value">99.98%</strong>
+                            <span class="kpi-trend neutral">SLA цел: 99.95%</span>
+                        </article>
+
+                        <article class="kpi-card">
+                            <span class="kpi-label">Грешки (5xx Rate)</span>
+                            <strong class="kpi-value">0.02%</strong>
+                            <span class="kpi-trend warning">2 предупреждения в Auth API</span>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Таблица със сървиси + Форма за инцидент -->
+                <div class="split-grid">
+                    <section id="services" class="panel" aria-labelledby="services-heading">
+                        <div class="panel-header">
+                            <h2 id="services-heading">Активни микросървиси</h2>
+                            <span class="pill">Production • EU-Central</span>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Услуга</th>
+                                        <th scope="col">Стек</th>
+                                        <th scope="col">Статус</th>
+                                        <th scope="col">Латентност</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Identity.AuthService</strong></td>
+                                        <td>.NET 9 / Web API</td>
+                                        <td><span class="status-badge healthy">Healthy</span></td>
+                                        <td>18 ms</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Catalog.CoreAPI</strong></td>
+                                        <td>ASP.NET Core / EF Core</td>
+                                        <td><span class="status-badge healthy">Healthy</span></td>
+                                        <td>31 ms</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Reporting.LedgerWorker</strong></td>
+                                        <td>.NET Worker / SQL Server</td>
+                                        <td><span class="status-badge degraded">High Load</span></td>
+                                        <td>114 ms</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Notifications.SignalRHub</strong></td>
+                                        <td>SignalR / Redis</td>
+                                        <td><span class="status-badge healthy">Healthy</span></td>
+                                        <td>9 ms</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section id="new-incident" class="panel" aria-labelledby="incident-heading">
+                        <div class="panel-header">
+                            <h2 id="incident-heading">Бърз инженерен тикет</h2>
+                        </div>
+
+                        <form class="incident-form" action="#" method="post">
+                            <div class="form-field">
+                                <label for="incident-title">Заглавие на проблема</label>
+                                <input id="incident-title" name="title" type="text" required minlength="5" placeholder="Напр. Повишена латентност в LedgerWorker">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="severity">Приоритет</label>
+                                <select id="severity" name="severity" required>
+                                    <option value="low">Low – Информативен</option>
+                                    <option value="medium" selected>Medium – Изисква преглед</option>
+                                    <option value="critical">Critical – Незабавна реакция</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="notes">Технически детайли</label>
+                                <textarea id="notes" name="notes" rows="3" required minlength="10" placeholder="Опишете логовете или засегнатия endpoint..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-primary full-width">Регистрирай тикет</button>
+                        </form>
+                    </section>
+                </div>
+            </main>
+
+            <footer class="footer">
+                <p>DevMetrics Dashboard UI • Изградено със семантичен HTML5 и модерен CSS3 (Grid &amp; Flexbox)</p>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>
